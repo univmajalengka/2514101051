@@ -1,4 +1,4 @@
-# Tugas Pertemuan 06-08: Hitung Diskon (PHP)
+# Tugas UTS : Hitung Diskon (PHP)
 
 Mata kuliah: Pengembangan Aplikasi Berbasis Web
 
