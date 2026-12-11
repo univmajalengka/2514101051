@@ -1,0 +1,83 @@
+PENJELASAN ERROR DAN PERBAIKAN APLIKASI PENDAFTARAN SISWA
+
+1. Tujuan Program
+
+Program ini merupakan aplikasi pendaftaran siswa sederhana menggunakan PHP dan MySQL. Pengguna dapat mengisi formulir pendaftaran, menyimpan data ke database, dan melihat data siswa yang sudah terdaftar.
+
+2. Error dan Kesalahan yang Ditemukan
+
+A. Kesalahan Penulisan Variabel
+
+Pada kode awal terdapat kesalahan penulisan variabel:
+
+sekolah = $_POST['sekolah_asal'];
+
+Seharusnya:
+
+$sekolah = $_POST['sekolah_asal'];
+
+Penyebabnya adalah tanda $ sebagai penanda variabel PHP tidak dituliskan. Kesalahan ini dapat menyebabkan syntax error. Perbaikannya adalah menambahkan tanda $ sebelum nama variabel.
+
+B. Kesalahan Penulisan Alamat Redirect
+
+Pada kode awal terdapat kesalahan penulisan nama file:
+
+header("Location: indek.ph?status=gagal");
+
+Seharusnya:
+
+header("Location: index.php?status=gagal");
+
+Penyebabnya adalah nama file tujuan redirect salah sehingga halaman tujuan tidak dapat ditemukan. Perbaikannya adalah menyesuaikan nama file menjadi index.php.
+
+C. Kesalahan Penulisan DOCTYPE HTML
+
+Penulisan DOCTYPE yang benar adalah:
+
+<!DOCTYPE html>
+
+DOCTYPE berfungsi memberi tahu browser bahwa dokumen menggunakan HTML5. Jika penulisannya salah, browser dapat menampilkan halaman dalam mode yang tidak sesuai standar.
+
+D. Kesalahan Koneksi Database
+
+Saat proses pembuatan aplikasi, koneksi database sempat mengalami kendala karena nama database yang ditulis belum sesuai dengan nama database sebenarnya.
+
+Nama database yang digunakan adalah pendaftaran-siswa dengan port MySQL 3306.
+
+Perbaikannya adalah menyesuaikan konfigurasi pada file koneksi.php dengan nama database dan port yang benar. Setelah diperbaiki, koneksi database berhasil dilakukan.
+
+E. Risiko SQL Injection
+
+Penggunaan query SQL yang langsung menggabungkan input pengguna dapat menimbulkan risiko SQL Injection.
+
+Perbaikannya adalah menggunakan prepared statement agar data yang dimasukkan pengguna diproses sebagai nilai, bukan sebagai bagian dari perintah SQL.
+
+F. Kesalahan Penempatan CSS
+
+Saat pengujian, notifikasi berhasil mendaftar tidak muncul karena penulisan CSS untuk bagian notifikasi berada di dalam aturan CSS lain yang belum ditutup dengan benar.
+
+Perbaikannya adalah memperbaiki kurung kurawal CSS dan memisahkan aturan .alert dari aturan elemen footer. Setelah diperbaiki, notifikasi berhasil ditampilkan.
+
+3. Penerapan Best Practices
+
+Beberapa praktik yang diterapkan dalam aplikasi ini yaitu:
+
+- Menggunakan file koneksi.php agar konfigurasi database tidak ditulis berulang kali.
+- Menggunakan prepared statement saat menyimpan data ke database.
+- Menggunakan htmlspecialchars() untuk mengamankan tampilan data.
+- Memeriksa keberhasilan koneksi dan proses penyimpanan data.
+- Menggunakan nama variabel dan file yang mudah dipahami.
+
+4. Hasil Pengujian
+
+Setelah perbaikan dilakukan, aplikasi berhasil dijalankan dan diuji dengan hasil:
+
+1. Halaman utama dapat dibuka.
+2. Formulir pendaftaran dapat ditampilkan dan diisi.
+3. Data pendaftaran berhasil disimpan ke database.
+4. Notifikasi pendaftaran berhasil ditampilkan.
+5. Data siswa yang sudah terdaftar dapat ditampilkan pada halaman data siswa.
+
+5. Kesimpulan
+
+Dari pengerjaan ini, dapat disimpulkan bahwa kesalahan kecil dalam penulisan kode dapat menyebabkan program tidak berjalan sesuai harapan. Oleh karena itu, diperlukan pemeriksaan kode, pengujian, dan penerapan best practices agar aplikasi dapat berjalan dengan baik dan lebih aman.
