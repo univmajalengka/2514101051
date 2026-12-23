@@ -1,4 +1,4 @@
-# Tugas Pertemuan 3: Website Wisata Alam Majalengka
+# Tugas Pertemuan 1 : Website Wisata Alam Majalengka
 
 Mata kuliah: Pengembangan Aplikasi Berbasis Web
 
